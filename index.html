@@ -1,0 +1,492 @@
+
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tanti Org Studio (TOS) – Official Site</title>
+  <meta name="description" content="Tanti Org Studio (TOS) — HTML + CSS + JS ဖြင့်တည်ဆောက်သော သမိုင်းအခြေခံ Strategy ဂိမ်းများ၊ Tunti Web Prototype ကို Play လုပ်နိုင်ပါသည်."/>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --panel: rgba(17,24,39,0.6);
+      --accent: #3b82f6;
+      --primary: #22c55e;
+      --danger: #ef4444;
+
+      --card: rgba(2,6,23,0.6);
+      --border: rgba(148,163,184,.2);
+
+      --plains: #d7e6a5; --forest:#6fa06f; --mountain:#9e9e9e; --water:#76c7f2;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar","Myanmar Text",sans-serif;
+      background: radial-gradient(1200px 600px at 80% -100px, #1e293b, #0f172a 60%);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    /* Topbar */
+    .topbar{
+      position: sticky; top:0; z-index: 50;
+      display:flex; align-items:center; gap:.75rem;
+      padding:.75rem 1rem; border-bottom:1px solid var(--border);
+      background: linear-gradient(90deg,#0b1220,#0f172a);
+      box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    }
+    .brand{ display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.2px; }
+    .brand .tag{ margin-left:.3rem; padding:.15rem .4rem; border:1px solid var(--border); border-radius:8px; color:#cbd5e1; }
+
+    .nav{ display:flex; gap:1rem; margin-left:auto; }
+    .nav a{ color: var(--muted); text-decoration:none; font-weight:600; }
+    .nav a:hover{ color:#fff; }
+
+    .top-actions{ display:flex; gap:.5rem; margin-left:.5rem; align-items:center; }
+    .hamburger{ display:none; background:transparent; color:#fff; border:1px solid var(--border); border-radius:8px; padding:.4rem .6rem; cursor:pointer; }
+    .mode-toggle{ background:transparent; color:#fff; border:1px solid var(--border); border-radius:999px; padding:.35rem .55rem; cursor:pointer; }
+    .lang-toggle{
+      display:flex; gap:.25rem; align-items:center;
+      background:transparent; color:#fff; border:1px solid var(--border);
+      border-radius:8px; padding:.3rem .5rem;
+    }
+    .lang-toggle button{
+      background:transparent; color:#fff; border:none; cursor:pointer; font-weight:700;
+      padding:.2rem .4rem; border-radius:6px;
+    }
+    .lang-toggle button.active{ background:#334155; }
+
+    /* Hero */
+    .hero{ min-height: 52vh; display:grid; place-items:center; padding: 2rem 1rem; }
+    .hero-inner{ max-width: 980px; text-align:center; }
+    .hero h1{ font-size: clamp(28px, 5vw, 46px); margin:0 0 .6rem; }
+    .accent{ color: var(--accent); font-weight: 800; }
+    .lead{ color: var(--muted); max-width: 820px; margin: .5rem auto 1.1rem; }
+    .hero-actions{ display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+
+    .btn{
+      background:#1f2937; color:#fff; border:1px solid var(--border);
+      padding:.7rem 1rem; border-radius:12px; cursor:pointer; font-weight:700;
+      transition: transform .15s ease, background .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); background:#334155; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+    .btn.primary{ background: var(--primary); border-color: #16a34a; }
+    .btn.primary:hover{ background:#16a34a; }
+    .btn.link { background: transparent; border-color: var(--border); }
+
+    /* Sections */
+    .section{ padding: 2rem 1rem; }
+    .panel{
+      max-width: 980px; margin: 0 auto; padding:1.25rem;
+      background: var(--panel); backdrop-filter: blur(12px);
+      border:1px solid var(--border); border-radius:16px;
+      box-shadow: 0 6px 30px rgba(0,0,0,.35);
+    }
+    .bullets{ margin:.5rem 0 0; color: var(--muted); }
+    .bullets li{ margin:.25rem 0; }
+
+    /* Cards */
+    .center{ text-align:center; }
+    .cards{
+      display:grid; grid-template-columns: repeat( auto-fit, minmax(280px, 1fr) ); gap: 1rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:16px; overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transition: transform .18s ease, box-shadow .25s ease;
+    }
+    .card:hover{ transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+    .card-media{ height: 140px; background: linear-gradient(135deg,#0ea5e9 0%,#3b82f6 50%,#8b5cf6 100%); display:grid; place-items:center; color:#0f172a; font-weight:800; }
+    .card-body{ padding: 1rem; }
+    .card-body h3{ margin:.1rem 0 .4rem; }
+    .tags{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem 0 .6rem; }
+    .tag{ font-size:.8rem; color:#cbd5e1; border:1px dashed var(--border); border-radius:8px; padding:.2rem .5rem; }
+    .card-actions{ display:flex; gap:.5rem; flex-wrap: wrap; }
+
+    /* Team cards */
+    .cards.team .card.small{ display:flex; align-items:center; gap:.8rem; padding: .8rem; }
+    .avatar{ width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#0ea5e9; box-shadow: 0 4px 16px rgba(14,165,233,.4); }
+
+    /* Form */
+    .form{ display:grid; gap:.8rem; }
+    .row label{ display:block; font-weight:700; }
+    input, textarea{
+      width:100%; margin-top:.25rem;
+      padding:.6rem .7rem; border-radius:10px; border:1px solid var(--border);
+      background: rgba(2,6,23,.6); color: #fff;
+    }
+    input:focus, textarea:focus{ outline: 2px solid #0ea5e9; }
+
+    /* Footer */
+    .foot{
+      text-align:center; padding: .95rem; color: var(--muted);
+      border-top:1px solid var(--border);
+      line-height: 1.65;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .nav{ display:none; }
+      .hamburger{ display:block; }
+      .hero{ padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <noscript>⚠️ ဤဝဘ်ဆိုက်ကိုအသုံးပြုရန် JavaScript ကို ဖွင့်ထားရန်လိုအပ်ပါသည်။</noscript>
+
+  <!-- Top Bar -->
+  <header class="topbar" aria-label="Topbar">
+    <div class="brand" aria-label="Brand">
+      <!-- Inline SVG Logo (TOS) -->
+      <svg width="120" height="40" viewBox="0 0 220 80" xmlns="http://www.w3.org/2000/svg" aria-label="TOS Logo">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="60" height="40" rx="12" fill="url(#grad)" />
+        <circle cx="30" cy="30" r="4" fill="#fff"/>
+        <circle cx="50" cy="30" r="4" fill="#fff"/>
+        <circle cx="40" cy="20" r="3" fill="#fff"/>
+        <circle cx="40" cy="40" r="3" fill="#fff"/>
+        <text x="85" y="35" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700" fill="url(#grad)">TOS</text>
+      </svg>
+      <span data-i18n="brand_name">Tanti Org Studio</span>
+      <small class="tag" data-i18n="brand_tag">Official</small>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Main Navigation">
+      <a href="#home" data-i18n="nav_home">မူလ</a>
+      <a href="#about" data-i18n="nav_about">အကြောင်းအရာ</a>
+      <a href="#games" data-i18n="nav_games">ဂိမ်းများ</a>
+      <a href="#team" data-i18n="nav_team">အသင်းဝင်များ</a>
+      <a href="#contact" data-i18n="nav_contact">ဆက်သွယ်ရန်</a>
+    </nav>
+
+    <div class="top-actions">
+      <div class="lang-toggle" aria-label="Language Toggle">
+        <button id="langMM" class="active">MM</button>
+        <span>|</span>
+        <button id="langEN">EN</button>
+      </div>
+      <button class="mode-toggle" id="modeToggle" aria-label="Theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero" aria-label="Hero">
+    <div class="hero-inner">
+      <h1><span data-i18n="hero_title_pre">သမိုင်းကို ကစားနေတယ် —</span> <span class="accent">Tunti</span></h1>
+      <p class="lead" data-i18n="hero_lead">
+        Tanti Org Studio (TOS) သည် HTML + CSS + JS ဖြင့် တည်ဆောက်ထားသော သမိုင်းအခြေခံ Strategy ဂိမ်းများအပေါ် အထူးပြုလုပ်သော Indie Game Studio ဖြစ်သည်။
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://ien-info.github.io/Tunti/" target="_blank" rel="noopener" data-i18n="hero_play_btn">▶️ Tunti ကို Play လုပ်မယ်</a>
+        <a class="btn link" href="#games" data-i18n="hero_view_games">🎮 ဂိမ်းများကြည့်မယ်</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section" aria-label="About TOS">
+    <div class="panel">
+      <h2 data-i18n="about_title">အဖွဲ့အစည်းအကြောင်း</h2>
+      <p data-i18n="about_body">
+        TOS သည် ပညာရေးနှင့် ယဉ်ကျေးမှုကို ဂိမ်းနည်းပညာတွင် ပေါင်းစပ်ကာ အရှေ့တောင်အာရှ (1715–1856) သမိုင်းကို Strategy ဂိမ်းဖြင့် ဆန်းသစ်တင်ဆက်သည်။
+      </p>
+      <ul class="bullets">
+        <li data-i18n="about_bullets_tech">Tech Stack: HTML + CSS + JS (Vanilla)</li>
+        <li data-i18n="about_bullets_platform">Platform: Web (PC & Mobile)</li>
+        <li data-i18n="about_bullets_focus">Focus: Southeast Asia History</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section id="games" class="section" aria-label="Our Games">
+    <h2 class="center" data-i18n="games_title">ဂိမ်းများ</h2>
+    <div class="cards">
+      <article class="card" aria-label="Tunti Game Card">
+        <div class="card-media">SEA</div>
+        <div class="card-body">
+          <h3 data-i18n="game_card_title">Tunti – Historical Strategy</h3>
+          <p data-i18n="game_card_desc">
+            မြေပုံအခြေခံ city building, army management, diplomacy, trade, battle systems ပါဝင်သော Strategy ဂိမ်း Prototype (Web‑based).
+          </p>
+          <div class="tags">
+            <span class="tag" data-i18n="tag_strategy">Strategy</span>
+            <span class="tag" data-i18n="tag_historical">Historical</span>
+            <span class="tag" data-i18n="tag_web">Web</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="https://ien-info.github.io/Tunti/" target="_blank" rel="noopener" data-i18n="game_play_btn">▶️ Play Tunti</a>
+            <a class="btn link" href="#contact" data-i18n="game_contact_btn">📨 ဆက်သွယ်ရန်</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="section" aria-label="Team">
+    <h2 class="center" data-i18n="team_title">အသင်းဝင်များ</h2>
+    <div class="cards team">
+      <article class="card small">
+        <div class="avatar" aria-hidden="true">🧑‍💻</div>
+        <div>
+          <h3 data-i18n="team_founder_title">Founder & Lead Designer</h3>
+          <p data-i18n="team_founder_desc">Game Design, Web Prototype, Strategy Systems</p>
+        </div>
+      </article>
+      <article class="card small">
+        <div class="avatar" aria-hidden="true">🎨</div>
+        <div>
+          <h3 data-i18n="team_artist_title">Artist</h3>
+          <p data-i18n="team_artist_desc">Concept Art, UI/UX, Landmark Icons</p>
+        </div>
+      </article>
+      <article class="card small">
+        <div class="avatar" aria-hidden="true">📚</div>
+        <div>
+          <h3 data-i18n="team_hist_title">Historian</h3>
+          <p data-i18n="team_hist_desc">သမိုင်းအချက်အလက် စုံစမ်းသံသယပြေရှင်း</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="panel">
+      <h2 data-i18n="contact_title">ဆက်သွယ်ရန်</h2>
+      <form id="contactForm" class="form">
+        <div class="row">
+          <label data-i18n="contact_name_label">အမည်
+            <input type="text" id="name" placeholder="သင်၏အမည်" required />
+          </label>
+        </div>
+        <div class="row">
+          <label data-i18n="contact_email_label">အီးမေးလ်
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </label>
+        </div>
+        <div class="row">
+          <label data-i18n="contact_message_label">မက်ဆေ့ဒ်
+            <textarea id="message" rows="4" placeholder="Message..." required></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn primary" data-i18n="contact_send_btn">📨 ပို့ရန်</button>
+        <small class="muted" data-i18n="contact_demo_note">ဒီဖောင်သည် Demo ဖြစ်ပြီး JS မှ Toast ပြထားပါမည်။</small>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot" aria-label="Footer">
+    <small>
+      <span data-i18n="footer_copyright">© Tanti Org Studio (TOS) · Built with HTML + CSS + JS · v1.0</span><br/>
+      <strong>Support by Tuntisoft Foundation and Education and Local Student ID Support (ELSDU)</strong>
+    </small>
+  </footer>
+
+  <script>
+    /* ---------------- Mobile menu toggle ---------------- */
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
+    if (hamburger && nav){
+      hamburger.addEventListener("click", () => {
+        const shown = nav.style.display === "flex";
+        nav.style.display = shown ? "none" : "flex";
+        nav.style.flexDirection = "column";
+        nav.style.gap = "0.75rem";
+      });
+    }
+
+    /* ---------------- Theme toggle (Dark/Light) ---------------- */
+    const modeToggle = document.getElementById("modeToggle");
+    let light = false;
+    if (modeToggle){
+      modeToggle.addEventListener("click", () => {
+        light = !light;
+        document.body.style.background = light
+          ? "linear-gradient(180deg,#f8fafc,#e2e8f0)"
+          : "radial-gradient(1200px 600px at 80% -100px, #1e293b, #0f172a 60%)";
+        document.body.style.color = light ? "#0f172a" : "#e5e7eb";
+        modeToggle.textContent = light ? "☀️" : "🌙";
+      });
+    }
+
+    /* ---------------- i18n (MM/EN) ---------------- */
+    const translations = {
+      my: {
+        brand_name: "Tanti Org Studio",
+        brand_tag: "တရားဝင်",
+        nav_home: "မူလ",
+        nav_about: "အကြောင်းအရာ",
+        nav_games: "ဂိမ်းများ",
+        nav_team: "အသင်းဝင်များ",
+        nav_contact: "ဆက်သွယ်ရန်",
+        hero_title_pre: "သမိုင်းကို ကစားနေတယ် —",
+        hero_lead: "Tanti Org Studio (TOS) သည် HTML + CSS + JS ဖြင့် တည်ဆောက်ထားသော သမိုင်းအခြေခံ Strategy ဂိမ်းများအပေါ် အထူးပြုလုပ်သော Indie Game Studio ဖြစ်သည်။",
+        hero_play_btn: "▶️ Tunti ကို Play လုပ်မယ်",
+        hero_view_games: "🎮 ဂိမ်းများကြည့်မယ်",
+        about_title: "အဖွဲ့အစည်းအကြောင်း",
+        about_body: "TOS သည် ပညာရေးနှင့် ယဉ်ကျေးမှုကို ဂိမ်းနည်းပညာတွင် ပေါင်းစပ်ကာ အရှေ့တောင်အာရှ (1715–1856) သမိုင်းကို Strategy ဂိမ်းဖြင့် ဆန်းသစ်တင်ဆက်သည်။",
+        about_bullets_tech: "Tech Stack: HTML + CSS + JS (Vanilla)",
+        about_bullets_platform: "Platform: Web (PC & Mobile)",
+        about_bullets_focus: "Focus: Southeast Asia History",
+        games_title: "ဂိမ်းများ",
+        game_card_title: "Tunti – Historical Strategy",
+        game_card_desc: "မြေပုံအခြေခံ city building, army management, diplomacy, trade, battle systems ပါဝင်သော Strategy ဂိမ်း Prototype (Web‑based).",
+        tag_strategy: "Strategy",
+        tag_historical: "Historical",
+        tag_web: "Web",
+        game_play_btn: "▶️ Tunti ကို Play လုပ်မယ်",
+        game_contact_btn: "📨 ဆက်သွယ်ရန်",
+        team_title: "အသင်းဝင်များ",
+        team_founder_title: "Founder & Lead Designer",
+        team_founder_desc: "Game Design, Web Prototype, Strategy Systems",
+        team_artist_title: "Artist",
+        team_artist_desc: "Concept Art, UI/UX, Landmark Icons",
+        team_hist_title: "Historian",
+        team_hist_desc: "သမိုင်းအချက်အလက် စုံစမ်းသံသယပြေရှင်း",
+        contact_title: "ဆက်သွယ်ရန်",
+        contact_name_label: "အမည်",
+        contact_email_label: "အီးမေးလ်",
+        contact_message_label: "မက်ဆေ့ဒ်",
+        contact_send_btn: "📨 ပို့ရန်",
+        contact_demo_note: "ဒီဖောင်သည် Demo ဖြစ်ပြီး JS မှ Toast ပြထားပါမည်။",
+        footer_copyright: "© Tanti Org Studio (TOS) · HTML + CSS + JS ဖြင့် တည်ဆောက်ထားသည် · v1.0",
+        // placeholders
+        contact_name_ph: "သင်၏အမည်",
+        contact_email_ph: "you@example.com",
+        contact_message_ph: "Message..."
+      },
+      en: {
+        brand_name: "Tanti Org Studio",
+        brand_tag: "Official",
+        nav_home: "Home",
+        nav_about: "About",
+        nav_games: "Games",
+        nav_team: "Team",
+        nav_contact: "Contact",
+        hero_title_pre: "Playing history —",
+        hero_lead: "Tanti Org Studio (TOS) is an indie game studio focusing on historical strategy games built with pure HTML + CSS + JS.",
+        hero_play_btn: "▶️ Play Tunti",
+        hero_view_games: "🎮 View Games",
+        about_title: "About the Studio",
+        about_body: "TOS blends education and culture with game technology, presenting Southeast Asian history (1715–1856) through strategy gameplay.",
+        about_bullets_tech: "Tech Stack: HTML + CSS + JS (Vanilla)",
+        about_bullets_platform: "Platform: Web (PC & Mobile)",
+        about_bullets_focus: "Focus: Southeast Asia History",
+        games_title: "Games",
+        game_card_title: "Tunti – Historical Strategy",
+        game_card_desc: "A map‑based historical strategy prototype with city building, army management, diplomacy, trade, and battle systems.",
+        tag_strategy: "Strategy",
+        tag_historical: "Historical",
+        tag_web: "Web",
+        game_play_btn: "▶️ Play Tunti",
+        game_contact_btn: "📨 Contact",
+        team_title: "Team",
+        team_founder_title: "Founder & Lead Designer",
+        team_founder_desc: "Game Design, Web Prototype, Strategy Systems",
+        team_artist_title: "Artist",
+        team_artist_desc: "Concept Art, UI/UX, Landmark Icons",
+        team_hist_title: "Historian",
+        team_hist_desc: "Historical research & verification",
+        contact_title: "Contact",
+        contact_name_label: "Name",
+        contact_email_label: "Email",
+        contact_message_label: "Message",
+        contact_send_btn: "📨 Send",
+        contact_demo_note: "This form is a demo. A toast is shown via JS.",
+        footer_copyright: "© Tanti Org Studio (TOS) · Built with HTML + CSS + JS · v1.0",
+        // placeholders
+        contact_name_ph: "Your name",
+        contact_email_ph: "you@example.com",
+        contact_message_ph: "Message..."
+      }
+    };
+
+    const langMM = document.getElementById("langMM");
+    const langEN = document.getElementById("langEN");
+    const i18nElems = document.querySelectorAll("[data-i18n]");
+
+    function applyLang(lang){
+      const dict = translations[lang] || translations.my;
+      // switch textContent for all data-i18n
+      i18nElems.forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+      // placeholders
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const message = document.getElementById("message");
+      if (name) name.setAttribute("placeholder", dict.contact_name_ph);
+      if (email) email.setAttribute("placeholder", dict.contact_email_ph);
+      if (message) message.setAttribute("placeholder", dict.contact_message_ph);
+      // set document language attribute
+      document.documentElement.setAttribute("lang", lang === "en" ? "en" : "my");
+
+      // toggle active buttons
+      if (langMM && langEN){
+        langMM.classList.toggle("active", lang === "my");
+        langEN.classList.toggle("active", lang === "en");
+      }
+      // persist
+      localStorage.setItem("tos-lang", lang);
+    }
+
+    // init language from storage or default MM
+    const initLang = localStorage.getItem("tos-lang") || "my";
+    applyLang(initLang);
+
+    if (langMM) langMM.addEventListener("click", () => applyLang("my"));
+    if (langEN) langEN.addEventListener("click", () => applyLang("en"));
+
+    /* ---------------- Smooth scroll for internal links ---------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        if (el){
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (window.innerWidth < 1024 && nav) nav.style.display = "none";
+        }
+      });
+    });
+
+    /* ---------------- Contact form (demo) ---------------- */
+    const form = document.getElementById("contactForm");
+    if (form){
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name")?.value || "";
+        const email = document.getElementById("email")?.value || "";
+        const message = document.getElementById("message")?.value || "";
+        if (!name || !email || !message) {
+          alert( document.documentElement.lang === "en" ? "Please fill the form completely." : "ဖောင်ကို အပြည့်ပြည့်ဖြည့်ပါ။" );
+          return;
+        }
+        alert( document.documentElement.lang === "en"
+          ? `Thanks, ${name}! Your message is sent (demo).`
+          : `ကျေးဇူးပါ ${name}! မက်ဆေ့ဒ်ကို ပို့ပြီးသား (demo).` );
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
